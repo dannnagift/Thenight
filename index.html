@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE NIGHT WE MET — Museo de la Memoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header id="hud" class="hud hidden" aria-label="Estado del recorrido en el museo">
+    <div class="hud-brand">
+      <span class="pulse-dot"></span>
+      <span>MUSEO · THE NIGHT WE MET</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill" title="Capacidad de soltar y aceptar el presente">
+        <span>Aceptación</span>
+        <div class="bar-track"><div id="bar-aceptacion" class="bar-fill fill-blue"></div></div>
+      </div>
+      <div class="stat-pill" title="Intensidad del apego al pasado">
+        <span>Nostalgia</span>
+        <div class="bar-track"><div id="bar-nostalgia" class="bar-fill fill-amber"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-bitacora" class="btn-ghost" type="button" aria-haspopup="dialog">
+        Recuerdos (<span id="count-decisiones">0</span>)
+      </button>
+      <button id="btn-reiniciar-hud" class="btn-ghost" type="button">Reiniciar</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-container">
+    <!-- PANTALLA 1: INTRODUCCIÓN -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="eyebrow">EXPERIENCIA NARRATIVA INTERACTIVA · FORMATO MUSEO</p>
+        <h1 id="intro-title" class="main-title">The Night We Met</h1>
+        <p class="intro-synopsis">
+          02:14 a. m. Cada sala de este museo conserva un instante de aquella noche. Camina entre vitrinas, toca los objetos y elige qué memoria merece ser evocada—y cuál es mejor dejar en silencio.
+        </p>
+        <div class="intro-controls">
+          <button id="btn-start" class="btn-primary" type="button">Cruzar el umbral</button>
+          <button id="btn-continue" class="btn-secondary hidden" type="button">Continuar recorrido</button>
+        </div>
+        <p id="endings-badge" class="endings-counter">Finales descubiertos: 0 / 3</p>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: INTRODUCCIÓN AL PERSONAJE -->
+    <section id="screen-character" class="screen" aria-labelledby="char-title">
+      <div class="narrative-panel">
+        <span class="tag">PRÓLOGO · EL GUARDIÁN DE LAS SALAS</span>
+        <h2 id="char-title" class="section-title">Soy Julián. Vine a ordenar lo que quedó de aquella noche.</h2>
+        <div class="monologue">
+          <p>
+            Hace un año cruzamos una puerta sin saber que estábamos escribiendo el principio y el borde de una misma historia. Desde entonces, cada detalle parece pedir que lo mire una vez más.
+          </p>
+          <p>
+            Aquí no hay fechas en las placas ni guías de audio: solo habitaciones donde cada objeto guarda un recuerdo distinto. Tú decides qué escena abrir y qué peso darle a lo que ya pasó.
+          </p>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-to-explore" class="btn-primary" type="button">Entrar a las salas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: EXPLORACIÓN ESPACIAL TIPO MUSEO CON PROFUNDIDAD -->
+    <section id="screen-explore" class="screen" aria-labelledby="scene-name">
+      <div class="explore-layout">
+        <nav class="location-tabs" aria-label="Salas del museo">
+          <button class="loc-tab active" data-scene="umbral" type="button">Sala I · El Umbral</button>
+          <button class="loc-tab" data-scene="ecos" type="button">Sala II · Los Ecos</button>
+          <button class="loc-tab" data-scene="invierno" type="button">Sala III · El Invierno</button>
+        </nav>
+
+        <div class="stage-wrapper">
+          <div id="stage-canvas" class="stage-canvas" role="region" aria-label="Sala de exhibición interactiva">
+            <!-- Plano 3: Fondo arquitectónico y perspectiva -->
+            <div id="stage-art" class="stage-art depth-layer" data-depth="0.25"></div>
+
+            <!-- Plano 2.5: Cono de luz direccional, sombras y reflejo sobre el suelo -->
+            <div id="lighting-layer" class="lighting-layer depth-layer" data-depth="0.45" aria-hidden="true">
+              <div class="light-beam"></div>
+              <div class="floor-reflection"></div>
+            </div>
+
+            <!-- Plano 2: Objetos interactivos con volumen y materialidad -->
+            <div id="hotspots-layer" class="hotspots-layer depth-layer" data-depth="0.75"></div>
+
+            <!-- Plano 1: Primer plano orgánico (polvo en suspensión, cortina/velo y borde desenfocado) -->
+            <div class="foreground-layer depth-layer" data-depth="1.15" aria-hidden="true">
+              <div class="curtain-drape"></div>
+              <div class="dust-motes">
+                <span class="mote"></span>
+                <span class="mote"></span>
+                <span class="mote"></span>
+                <span class="mote"></span>
+                <span class="mote"></span>
+                <span class="mote"></span>
+              </div>
+              <div class="foreground-vignette"></div>
+            </div>
+          </div>
+
+          <div class="stage-caption">
+            <div>
+              <h2 id="scene-name" class="scene-heading">Sala I · El Umbral</h2>
+              <p id="scene-desc" class="scene-subtext">Luz tenue sobre un banco de madera y dos objetos que marcan el inicio.</p>
+            </div>
+            <div class="progress-indicator">
+              <span>Objetos inspeccionados: <strong id="clues-progress">0/6</strong></span>
+              <button id="btn-trigger-decision" class="btn-primary hidden" type="button">Pasar a la decisión →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: TOMA DE DECISIONES -->
+    <section id="screen-decision" class="screen" aria-labelledby="decision-title">
+      <div class="decision-container">
+        <span id="decision-act-tag" class="tag">SALA DE ELECCIÓN</span>
+        <h2 id="decision-title" class="section-title">Título de la decisión</h2>
+        <p id="decision-context" class="decision-body">Contexto de la situación...</p>
+
+        <div id="choices-grid" class="choices-grid" role="group" aria-label="Opciones disponibles"></div>
+
+        <div id="consequence-box" class="consequence-box hidden" aria-live="polite">
+          <p id="consequence-text"></p>
+          <button id="btn-after-decision" class="btn-primary" type="button">Continuar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: DESENLACE -->
+    <section id="screen-ending" class="screen" aria-labelledby="ending-title">
+      <div class="ending-card">
+        <span id="ending-badge" class="tag">DESENLACE</span>
+        <h2 id="ending-title" class="main-title ending-heading">Título del Final</h2>
+        <p id="ending-story" class="ending-narrative"></p>
+
+        <div class="reflection-box">
+          <h3>Nota al margen del museo</h3>
+          <p id="ending-reflection"></p>
+        </div>
+
+        <div class="ending-summary">
+          <h4>Camino elegido en este recorrido:</h4>
+          <ul id="ending-choices-list"></ul>
+        </div>
+
+        <div class="ending-actions">
+          <button id="btn-restart-ending" class="btn-primary" type="button">Recorrer el museo de nuevo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE OBJETO-MEMORIA -->
+  <dialog id="modal-object" class="custom-modal">
+    <div class="modal-content paper-texture">
+      <div class="modal-header">
+        <span id="modal-tag" class="tag">PIEZA DE EXHIBICIÓN</span>
+        <button id="btn-close-modal" class="btn-close" type="button" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <h3 id="modal-title" class="modal-title">Nombre del objeto</h3>
+      <p id="modal-text" class="modal-body"></p>
+      <p id="modal-unlock-note" class="unlock-note hidden"></p>
+
+      <div id="memory-choice-actions" class="memory-actions">
+        <button id="btn-revive-memory" class="btn-primary" type="button">Revivir este recuerdo</button>
+        <button id="btn-leave-memory" class="btn-secondary" type="button">Dejarlo en silencio</button>
+      </div>
+
+      <div id="memory-result-box" class="memory-result hidden">
+        <p id="memory-result-text"></p>
+        <button id="btn-close-after-choice" class="btn-primary" type="button">Volver a la sala</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL DE BITÁCORA -->
+  <dialog id="modal-bitacora" class="custom-modal">
+    <div class="modal-content paper-texture">
+      <div class="modal-header">
+        <span class="tag">REGISTRO DE VISITA</span>
+        <button id="btn-close-bitacora" class="btn-close" type="button" aria-label="Cerrar bitácora">✕</button>
+      </div>
+      <h3 class="modal-title">Memorias y decisiones</h3>
+      <ul id="bitacora-list" class="bitacora-list">
+        <li class="empty-msg">Aún no has registrado recuerdos ni decisiones.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
